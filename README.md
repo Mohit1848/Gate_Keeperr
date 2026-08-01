@@ -1,4 +1,4 @@
-# RateForge
+# GateKeeper
 
 A rate limiter built from scratch in Node.js — no off-the-shelf library, no shortcuts. Three classic algorithms (Token Bucket, Sliding Window, Leaky Bucket), each backed by an atomic Redis Lua script, swappable through a single environment variable, and load-tested with k6 so the trade-offs aren't theoretical.
 
@@ -86,7 +86,7 @@ Everything here is free and open-source — no paid services required to run or 
 ## Project Structure
 
 ```
-rateforge-node/
+gatekeeper-node/
 ├── src/
 │   ├── strategies/
 │   │   ├── RateLimiterStrategy.js     Abstract base class — all algorithms extend this
@@ -164,7 +164,7 @@ Request 11 → ❌ 429 — bucket full
 ### Option 1 — Docker (Recommended)
 
 ```bash
-git clone https://github.com/Ujjwal092/RateForge.git
+git clone https://github.com/Ujjwal092/GateKeeper.git
 cd RateForge
 
 # Start Redis + App together
