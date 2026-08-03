@@ -28,9 +28,7 @@ const CONFIG = {
 };
 
 const PORT = process.env.PORT || 3000;
-const REDIS_URL =
-  process.env.REDIS_URL ||
-  "rediss://default:gQAAAAAAAQ9dAAIncDI5MmI4OTY0NTE5Mjg0OTRmODY2ZjJkODRhZDM0MGE5MHAyNjk0Njk@tight-crappie-69469.upstash.io:6379";
+const REDIS_URL = process.env.REDIS_URL || "redis://localhost:6379"; // Redis connection string
 
 // ─── REDIS CONNECTION ───────────────────────────────────────
 const redis = new Redis(REDIS_URL, {
@@ -72,7 +70,7 @@ app.get("/health", async (req, res) => {
   try {
     await redis.ping();
     res.json({
-      status: "UP",
+      status: "UP", //means server is running and healthy
       redis: "connected",
       strategy: factory.activeStrategy,
       config: CONFIG,
@@ -87,8 +85,9 @@ app.listen(PORT, () => {
   console.log(`
  Server:   http://localhost:${PORT}  
  Strategy: ${CONFIG.strategy.padEnd(22)}
- Capacity: ${String(CONFIG.capacity).padEnd(22)}
+ Capacity: ${String(CONFIG.capacity).padEnd(22)} 
   `);
+  //padEnd is used to make the output look nice in the console
 });
 
 module.exports = app;

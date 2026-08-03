@@ -9,12 +9,16 @@
  */
 
 const TokenBucketLimiter = require("./strategies/TokenBucketLimiter");
+const SlidingWindowLimiter = require("./strategies/SlidingWindowLimiter");
+const LeakyBucketLimiter = require("./strategies/LeakyBucketLimiter");
 
 class RateLimiterFactory {
   constructor(redisClient, config) {
     // Saare strategies ek Map mein — naam se dhundho
     this.strategies = new Map([
       ["token-bucket", new TokenBucketLimiter(redisClient, config)],
+      ["sliding-window", new SlidingWindowLimiter(redisClient, config)],
+      ["leaky-bucket", new LeakyBucketLimiter(redisClient, config)],
     ]);
 
     this.activeStrategy = config.strategy || "token-bucket";

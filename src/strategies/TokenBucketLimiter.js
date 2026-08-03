@@ -71,7 +71,13 @@ class TokenBucketLimiter extends RateLimiterStrategy {
     await this.loadScript();
 
     const key = `rate:token_bucket:${userId}`;
+    console.log(
+      `[TokenBucketLimiter] Checking rate limit for user: ${userId}, key: ${key}`,
+    );
     const capacity = this.config.capacity; // max tokens
+    console.log(
+      `[TokenBucketLimiter] Capacity: ${capacity}, Refill Rate: ${this.config.refillRate}`,
+    );
     const refillRate = this.config.refillRate; // tokens per second
     const now = Date.now() / 1000; // seconds mein
 
@@ -82,6 +88,10 @@ class TokenBucketLimiter extends RateLimiterStrategy {
       capacity, // ARGV[1]
       refillRate, // ARGV[2]
       now, // ARGV[3]
+    );
+
+    console.log(
+      `[TokenBucketLimiter] Result for user: ${userId}, allowed: ${result[0] === 1}, remaining: ${result[1]}`,
     );
 
     return {

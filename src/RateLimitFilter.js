@@ -23,6 +23,7 @@ function createRateLimitFilter(factory) {
       // Factory se active strategy lo aur check karo
       const strategy = factory.getStrategy();
       const result = await strategy.isAllowed(userId);
+      // console.log("RateLimit Result:", result);
 
       // Rate limit headers add karo (standard practice)
       res.setHeader("X-RateLimit-Remaining", result.remaining);
