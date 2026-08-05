@@ -1,0 +1,32 @@
+version: "3.8"
+
+services:
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    command: redis-server --appendonly yes
+    volumes:
+      - redis_data:/data
+
+  gatekeeper:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - PORT=3000
+      - REDIS_URL=redis://redis:6379
+      - RATE_LIMIT_STRATEGY=token-bucket # token-bucket | sliding-window | leaky-bucket
+      # Token Bucket config
+      - CAPACITY=10
+      - REFILL_RATE=1
+      # Sliding Window config
+      - LIMIT=10
+      - WINDOW_SECONDS=60
+      # Leaky Bucket config
+      - LEAK_RATE=1
+    depends_on:
+      - redis
+
+volumes:
+  redis_data:

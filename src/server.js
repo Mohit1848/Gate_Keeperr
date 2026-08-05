@@ -8,7 +8,8 @@
  * 5. Routes define karo
  * 6. Server start karo
  */
-
+require("dotenv").config();
+// console.log(process.env.RATE_LIMIT_STRATEGY, "strategy loaded from .env");
 const express = require("express");
 const Redis = require("ioredis");
 
@@ -18,13 +19,18 @@ const createRateLimitFilter = require("./RateLimitFilter");
 // ─── CONFIG ────────────────────────────────────────────────
 // .env se ya hardcoded — production mein environment variables use karo
 const CONFIG = {
-  // Kaunsa algorithm use karna hai?
-  // Options: 'token-bucket' | 'sliding-window' | 'leaky-bucket'
   strategy: process.env.RATE_LIMIT_STRATEGY || "token-bucket",
 
   // Token Bucket config
-  capacity: parseInt(process.env.CAPACITY || "10"), // max tokens
-  refillRate: parseFloat(process.env.REFILL_RATE || "1"), // tokens/second
+  capacity: parseInt(process.env.CAPACITY || "10"),
+  refillRate: parseFloat(process.env.REFILL_RATE || "1"),
+
+  // Sliding Window config
+  limit: parseInt(process.env.LIMIT || "10"),
+  windowSeconds: parseInt(process.env.WINDOW_SECONDS || "60"),
+
+  // Leaky Bucket config
+  leakRate: parseFloat(process.env.LEAK_RATE || "1"),
 };
 
 const PORT = process.env.PORT || 3000;
