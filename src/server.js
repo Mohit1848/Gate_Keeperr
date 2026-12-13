@@ -79,6 +79,7 @@ app.get("/health", async (req, res) => {
       status: "UP", //means server is running and healthy
       redis: "connected",
       strategy: factory.activeStrategy,
+      uptimeSeconds: Math.floor(process.uptime()),
       config: CONFIG,
     });
   } catch {
